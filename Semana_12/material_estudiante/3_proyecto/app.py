@@ -30,3 +30,8 @@ Compruebe: python verificar.py app
 
 # Escriba TODO su código debajo de esta línea
 
+from datos import cargar_datos
+from analisis import agregar_saldo, graficar
+
+df = cargar_datos()
+print(df)

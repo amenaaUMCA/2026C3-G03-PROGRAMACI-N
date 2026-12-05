@@ -14,5 +14,54 @@ CÓMO ENCONTRAR EL CSV (está en la misma carpeta que este archivo)
 Compruebe: python verificar.py g5
 """
 
-# Escriba TODO su código debajo de esta línea
+from pathlib import Path
 
+import pandas as pd
+import numpy as np
+
+DATOS = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(DATOS)
+
+datos['Saldo'] = datos['Nacimientos'] - datos['Defunciones']
+
+
+print(datos.head())
+print(datos.tail())
+
+
+#Año con mas crecimiento poblacional y año con menos crecimiento
+filtro = datos['Saldo'].idxmax()
+anio_max = datos.loc[filtro]  # type: ignore
+
+print(f"Saldo más alto: {anio_max['Año']} con {anio_max['Saldo']} nacimientos más que defunciones ")
+
+#Variación respecto al año anterior (cambio interanual)
+datos["Cambio_Anual"] = datos["Saldo"].diff()
+
+codiciones = [
+  datos['Cambio_Anual'] > 0,
+  datos['Cambio_Anual']< 0,
+  datos['Cambio_Anual'] == 0 
+]
+
+etiquetas = [
+  "Crecimiento positivo",
+  "Decrecimiento",
+  "Crecimiento cero"
+]
+
+datos["Indicador"] = np.select(codiciones, etiquetas, default="Sin Datos")
+
+print(datos.tail(20))
+
+ordenados = datos.sort_values("Saldo")
+print("\nLos 20 años con menor saldo poblacional son:")
+print(ordenados[["Año", "Saldo"]].head(10))
+
+ordenados = datos.sort_values("Saldo", ascending=False)
+print("\nLos 20 años con mayor saldo poblacional son:")
+print(ordenados[["Año", "Saldo"]].head(10))
+
+top5 = datos.nlargest(5, "Saldo")
+print("\nLos 5 años con mayor saldo poblacional son:")
+print(top5[["Año", "Saldo"]])
