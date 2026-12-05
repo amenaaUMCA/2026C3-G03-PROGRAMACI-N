@@ -13,8 +13,22 @@ CÓMO ENCONTRAR EL CSV (está en la misma carpeta que este archivo)
 Muestre las cuatro con print. Calcule todo: no escriba los números a mano.
 RESULTADO ESPERADO: total_filas es 75.
 
+Nombres de las columnas:Año,Nacimientos,Defunciones
+
 Compruebe: python verificar.py r1
 """
 
 # Escriba TODO su código debajo de esta línea
 
+from pathlib import Path
+
+import pandas as pd
+
+DATOS = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(DATOS)
+print("Total de filas:", len(datos))
+primer_anio = datos["Año"].min()
+ultimo_anio = datos["Año"].max()
+ultimos = datos.tail(5)
+
+print("Prmer año:", primer_anio, "Último año:", ultimo_anio)
