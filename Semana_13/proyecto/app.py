@@ -37,7 +37,7 @@ import matplotlib.pyplot as plt
 
 from datos import preparar_datos
 
-from analisis import filtrar_periodo, resumen, anios_saldo_menor
+from analisis import filtrar_periodo, resumen, anios_saldo_menor , anio_record
 
 from graficos import graficar_tendencia
 
@@ -74,6 +74,15 @@ else:
          resultado = anios_saldo_menor(df, limite)
          print(resultado)
       elif opcion == "4":
+         print("Año récord de nacimientos y de defunciones:")
+         max_def, anio = anio_record(df, "Defunciones")
+         max_nac, anio_nac = anio_record(df, "Nacimientos")
+         print(f"Año récord de defunciones: {anio} con {max_def:,0f} defunciones")
+         print(f"Año récord de nacimientos: {anio_nac} con {max_nac:,0f} nacimientos")
+         
+         max_saldo, anio_saldo = anio_record(df, "Saldo")
+         print(f"Año récord de saldo: {anio_saldo} con {max_saldo:,0f} saldo")
+      elif opcion == "5":
          pass
       elif opcion == "6":
          graficar_tendencia(df, "grafico.png")

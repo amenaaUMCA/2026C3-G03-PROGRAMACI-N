@@ -57,6 +57,13 @@ def anios_saldo_menor(df, limite):
      filtro = df["Saldo"] < limite
      seleccion = ["Año", "Saldo"]
      return df[filtro][seleccion]
+
+def anio_record(df, columna):
+     maximo = df[columna].max() # Valor máximo de la columna
+     fila_max = df[df[columna] == maximo] # Filas donde la columna es igual al máximo
+     anio = int(fila_max["Año"].values[0]) # Valor del año correspondiente al máximo
+     valor = int(maximo)
+     return (anio, valor)
      
 if __name__ == "__main__": # Importar la función preparar_datos() de datos.py y usarla para obtener la tabla
      from datos import preparar_datos
