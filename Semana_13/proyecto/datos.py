@@ -52,6 +52,11 @@ def cargar_datos(ruta):
           return None
 
 def agregar_saldo(datos):
+     """
+     Agrega la columna 'Saldo' a la tabla de datos.
+     Devuelve la tabla.
+     Echo por: Andrés Mena Abarca, 2026-06-10
+     """
      nuevo_df = datos.copy()
      nuevo_df['Saldo'] = nuevo_df['Nacimientos'] - nuevo_df['Defunciones']
      return nuevo_df
