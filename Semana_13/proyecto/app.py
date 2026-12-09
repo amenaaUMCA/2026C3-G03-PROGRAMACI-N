@@ -32,13 +32,14 @@ Compruebe: python verificar.py app
 
 © 2026 Prof. Andrés Mena Abarca · TD10 Programación · Material de uso educativo.
 """
-
+import matplotlib.pyplot as plt
 # Escriba TODO su código debajo de esta línea
 
 from datos import preparar_datos
 
-from analisis import filtrar_periodo, resumen
+from analisis import filtrar_periodo, resumen, anios_saldo_menor
 
+from graficos import graficar_tendencia
 
 df = preparar_datos()
 if df is None:
@@ -62,18 +63,21 @@ else:
          reporte = resumen(df)
          print("Resumen general:")
          print(f"Cantidad de registros: {reporte['anios']}")
-         print(f"Total de nacimientos: {reporte['total_nacimientos']}")
+         print(f"Total de nacimientos: {reporte['total_nacimientos']:,.0f}")
       elif opcion == "2":
          inicio = int(input("Ingrese el año inicial: "))
          fin = int(input("Ingrese el año final: "))
          periodo = filtrar_periodo(df, inicio, fin)
          print(periodo)
       elif opcion == "3":
-         pass
+         limite = int(input("Ingrese el límite de saldo: "))
+         resultado = anios_saldo_menor(df, limite)
+         print(resultado)
       elif opcion == "4":
          pass
-      elif opcion == "5":
-         pass
+      elif opcion == "6":
+         graficar_tendencia(df, "grafico.png")
+         plt.show()
       elif opcion == "0":
          break
          input("Saliendo del sistema. Presione Enter para cerrar...")

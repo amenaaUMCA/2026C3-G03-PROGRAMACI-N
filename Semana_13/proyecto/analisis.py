@@ -52,7 +52,11 @@ def resumen(df):
           "anios" : len(df),
           "total_nacimientos" : int(df["Nacimientos"].sum())
      }
-     
+
+def anios_saldo_menor(df, limite):
+     filtro = df["Saldo"] < limite
+     seleccion = ["Año", "Saldo"]
+     return df[filtro][seleccion]
      
 if __name__ == "__main__": # Importar la función preparar_datos() de datos.py y usarla para obtener la tabla
      from datos import preparar_datos
